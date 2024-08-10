@@ -92,11 +92,11 @@ The base type for all enums, an enum is a type which represents abstract values.
 ### Enumerable<term>
 Represents a value which stores terms which can be enumerated over using a `foreach` keyword. This type cannot be constructed.
 
-### Array<T>
+### Array\<T\>
 An array is an Enumerable with a fixed length which can have its stored values set. All values in an array when constructed default to null.
 
 Constructors:
-* Array<T>(int)
+* Array\<T\>(int)
    > T is the name of the type this Array will be storing, and the input int is the length of the constructed array.
 
 Functions:
