@@ -125,3 +125,111 @@ log(concat("{0}!", "The 0 in curly brackets will be replaced with this text"))
 
 ### NULL
 represents a null, or completely empty, value. Only non value types(and strings) can be nullable.
+
+## Keywords
+
+### break
+Stops execution of looped code and returns to the previous executing level, does nothing if not in a looped context.
+
+### continue
+Skips the current cycle of a looped part of code, restarting the loop. Does nothing if not in a looped context.
+
+### return
+Stops execution of the current code and returns to the highest level part of the script accepting a return. This can also be used to return a value using the syntax `return {input}` input being the value to return, though this can be excluded in most contexts.
+
+### if
+This keyword only executes a block of code if the inputted condition, with the header syntax of `if ({input})`, is true. The input must be a bool.
+
+Example:
+```
+if (true)
+{
+	log("this will always log, since the input is true")
+}
+
+if (false)
+{
+	log("this will never log, since the input is false")
+}
+```
+You can also declare if statements without a main body, if you only want to execute a single line of instructions.
+Example:
+```
+if (true)
+	log("this will always log, since the input is true")
+```
+
+### elif
+This keyword is meant to work in conjunction with the `if` keyword, it is syntactically the same but requires a previous if or elif statement to be declared to branch off of. These conditional statements will be executed on if the previous statement's condition was false.
+
+Example:
+```
+if (false)
+	log("this will never execute")
+elif (true)
+	log("this will always execute, since the previous statement's condition was false and ours is true")
+```
+
+### else
+This keyword is meant to work in conjunction with the `if` and `elif` keywords, when all previous `if` and `elif` keywords in the tree did not meet this conditions then this keyword will execute.
+
+Example:
+```
+if (false)
+	log("this will never execute")
+elif (false)
+	log("this also will never execute")
+else
+	log("this will always execute, since the previous 2 conditions are false")
+```
+
+### import
+This keyword imports a library of the specified name, with the syntax `import {library_name}`, giving you access to its types, functions, keywords and global terms.
+
+### func
+This keyword declares a new global function. The header syntax of the keyword is `func {return_type} {func_name}`, `return_type` being the value you wish to return or void if it returns no value.
+
+Example:
+```
+func void print_concat(string to, params term terms)
+{
+	log(concat(to, terms))
+}
+```
+
+These functions can call themselves recursively(so the example above could call itself), but they cannot reference functions declared after or imported later. This means the order at which they are declared matters, and they should be declared in order of usage.
+
+This function also supports returning a value, using the `return` keyword.
+Example:
+```
+func string concat_upper(string to, params term terms)
+{
+	string conUpper = concat(to.upper(), terms)
+	return conUpper
+}
+```
+
+### while
+This keyword indicates a piece of code which should execute until a condition is false. The header syntax of the keyword is `while ({condition})`, condition being a bool input.
+
+Example:
+```
+while (true)
+{
+	log("this will loop forever, since the condition is always true")
+}
+```
+
+This keyword is considered a looped context as well, meaning keywords such as `break` and `continue` work in this context.
+Example:
+```
+int i = 0
+while (i < int.max) // if i is equal to or greater then int.max, we stop execution
+{
+	i = i + 1
+	if (i != 5)
+		continue // restart the loop back to its beginning, as to keep incrementing i
+
+	break // this will stop execution of the loop, if the previous condition is false that means our value must equal 5
+}
+```
