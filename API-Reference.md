@@ -115,7 +115,7 @@ A List is an Enumerable is similar to an array, except it doesn't have a fixed l
 Constructors:
 * List\<T\>()
    > Constructs a new empty List
-* List\<T\>(Enumerable<T>)
+* List\<T\>(Enumerable\<T\>)
    > Constructs a new list with the items from the inputted Enumerable. The Enumerable must have the same type parameter as the List.
 
 Functions:
