@@ -87,7 +87,7 @@ Static Fields:
    > A value which represents negative infinity
 
 ### enum
-The base type for all enums, an enum is a type which represents abstract values. This type cannot be constructed. TODO: Figure out a better way to describe this lol
+The base type for all enums, an enum is a type which represents abstract values. This type cannot be constructed.
 
 ### Enumerable\<T\>
 Represents a value which stores terms which can be enumerated over using a `foreach` keyword. This type cannot be constructed.
