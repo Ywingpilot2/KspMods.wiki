@@ -12,6 +12,9 @@ Functions:
 * to_string() -> string
    > Returns this term as a string
 
+### bool
+This type represents a true or false value.
+
 ### string
 This type represents a collection of characters, or a block of text.
 
@@ -82,6 +85,25 @@ Static Fields:
    > A value which represents positive infinity
 * negative_infinity -> double
    > A value which represents negative infinity
+
+### enum
+The base type for all enums, an enum is a type which represents abstract values. This type cannot be constructed. TODO: Figure out a better way to describe this lol
+
+### Enumerable<term>
+Represents a value which stores terms which can be enumerated over using a `foreach` keyword. This type cannot be constructed.
+
+### Array<T>
+An array is an Enumerable with a fixed length which can have its stored values set. All values in an array when constructed default to null.
+
+Constructors:
+* Array<T>(int)
+   > T is the name of the type this Array will be storing, and the input int is the length of the constructed array.
+
+Functions:
+* get(int) -> T
+   > Gets a value at the specified index of the Array.
+* set(T, int)
+   > Sets the value at the specified index
 
 ## Global Functions
 
