@@ -89,11 +89,11 @@ Static Fields:
 ### enum
 The base type for all enums, an enum is a type which represents abstract values. This type cannot be constructed. TODO: Figure out a better way to describe this lol
 
-### Enumerable<term>
+### Enumerable\<T\>
 Represents a value which stores terms which can be enumerated over using a `foreach` keyword. This type cannot be constructed.
 
 ### Array\<T\>
-An array is an Enumerable with a fixed length which can have its stored values set. All values in an array when constructed default to null.
+An Array is an Enumerable with a fixed length which can have its stored values set. All values in an array when constructed default to null.
 
 Constructors:
 * Array\<T\>(int)
@@ -104,6 +104,29 @@ Functions:
    > Gets a value at the specified index of the Array.
 * set(T, int)
    > Sets the value at the specified index
+
+Fields:
+* length -> int
+   > The length of the array, or how many items it contains.
+
+### List\<T\>
+A List is an Enumerable is similar to an array, except it doesn't have a fixed length. Instead of setting values at indexes like an array, you append new items to the end of a List.
+
+Constructors:
+* List\<T\>()
+   > Constructs a new empty List
+* List\<T\>(Enumerable<T>)
+   > Constructs a new list with the items from the inputted Enumerable. The Enumerable must have the same type parameter as the List.
+
+Functions:
+* contains(T) -> bool
+   > Returns a bool indicating whether or not this list contains the specified item
+* add(T)
+   > Appends the specified item to the end of the list
+* remove(T)
+   > Removes the specified item from the list
+* clear()
+   > Removes all items from the list
 
 ## Global Functions
 
@@ -233,3 +256,23 @@ while (i < int.max) // if i is equal to or greater then int.max, we stop executi
 	break // this will stop execution of the loop, if the previous condition is false that means our value must equal 5
 }
 ```
+
+### foreach
+This keyword allows for iteration over an Enumerable type, such as a list or array. The header syntax for it is `foreach (T item in {enumerable})`, T being the type to get from the enumerable, item being the name of the term which will copy from it, and enumerable being the name of the enumerable.
+
+Example:
+```
+List<string> strings = new List<string>
+strings.add("a")
+strings.add("b")
+strings.add("c")
+
+// output:
+// a
+// b
+// c
+foreach (string str in strings)
+{
+	// This will loop 3 times, once for each item in the list, and execute this action
+	log(str)
+}
