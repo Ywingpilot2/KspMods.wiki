@@ -6,16 +6,60 @@ This library contains all of the core parts of Steel, and is automatically impor
 ### term
 The base implementation for all types, all types inherit from this. This type cannot be constructed.
 
+Functions:
+* equals(term) -> bool
+   > This function returns a boolean indicating whether or not this term is equal to the specified input
+* to_string() -> string
+   > Returns this term as a string
+
 ### string
 This type represents a collection of characters, or a block of text.
+
+Functions:
+* upper() -> string
+   > Returns this string with all characters upper cased
+* lower() -> string
+   > Returns this string with all characters lower cased
+* remove(string) -> string
+   > Removes the specified input from this string, then returns that value
+* replace(string, string) -> string
+   > Replaces the specified input with the specified value, then returns the resulting string
+
+Fields:
+* length -> int
+   > The length of the string
 
 ### int
 This type represents an integer, or a number without a decimal which can be positive or negative.
 
+Functions: 
+* increment -> int
+   > The current value of the integer + 1
+* decrement -> int
+   > The current value of the integer - 1
+
+Static Fields:
+* min -> int
+   > The smallest possible integer value, anything below this will throw an exception on creation.
+* max -> int
+   > The largest possible integer value, anything larger then this will throw an exception on creation.
+
 ### float
 This type represents a single precision floating point number, or a number with a decimal point though not high precision with larger numbers.
 
-## Functions
+Static Fields:
+* min -> float
+   > The longest possible negative float value, anything below this will throw an exception on creation.
+* max -> float
+   > The longest possible positive float value, anything larger then this will throw an exception on creation.
+* nan -> float
+   > Represents a value which does not represent a real number, short for Not A Number
+* positive_infinity -> float
+   > A value which represents positive infinity
+* negative_infinity -> float
+   > A value which represents negative infinity
+
+## Global Functions
 
 ### equal(term, term) -> bool
 This global function returns a boolean indicating if 2 terms are equal. True if they are equal, false if they are not equal.
