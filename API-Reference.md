@@ -74,3 +74,8 @@ Example:
 // output: The 0 in curly brackets will be replaced with this text!
 log(concat("{0}!", "The 0 in curly brackets will be replaced with this text"))
 ```
+
+## Global Terms
+
+### NULL
+represents a null, or completely empty, value. Only non value types(and strings) can be nullable.
