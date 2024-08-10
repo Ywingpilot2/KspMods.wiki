@@ -44,6 +44,15 @@ Static Fields:
 * max -> int
    > The largest possible integer value, anything larger then this will throw an exception on creation.
 
+### uint
+This type represents an unsigned integer, or a value with no decimal point and cannot be negative.
+
+Static Fields:
+* min -> uint
+   > The smallest possible integer value, anything below this will throw an exception on creation.
+* max -> uint
+   > The largest possible integer value, anything larger then this will throw an exception on creation.
+
 ### float
 This type represents a single precision floating point number, or a number with a decimal point though not high precision with larger numbers.
 
@@ -57,6 +66,21 @@ Static Fields:
 * positive_infinity -> float
    > A value which represents positive infinity
 * negative_infinity -> float
+   > A value which represents negative infinity
+
+### double
+This type represents a double precision floating point number, or a number with a decimal point which has higher precision then floats at larger numbers.
+
+Static Fields:
+* min -> double
+   > The longest possible negative double value, anything below this will throw an exception on creation.
+* max -> double
+   > The longest possible positive double value, anything larger then this will throw an exception on creation.
+* nan -> double
+   > Represents a value which does not represent a real number, short for Not A Number
+* positive_infinity -> double
+   > A value which represents positive infinity
+* negative_infinity -> double
    > A value which represents negative infinity
 
 ## Global Functions
