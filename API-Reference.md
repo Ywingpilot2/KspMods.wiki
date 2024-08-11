@@ -615,3 +615,51 @@ Fields:
    > The position of the object
 * orbit -> Orbit
    > The objects orbit
+
+## Global Terms
+
+### VESSEL
+This term represents the vessel the computer belongs to
+
+# kerbnet
+This library provides access to functions relating to the Kerbnet, such as enumerating the celestial bodies in the solar system or storing global values.
+
+## Types
+
+### commnet
+This type represents the Kerbnet, and provides access to Kerbin's Super Computer and information about the solar system.
+
+Functions:
+* enumerate_bodies() -> Enumerable<CelestialBody>
+   > Returns an Enumerable which iterates over all of the celestial bodies in the solar system
+* get_body(string) -> CelestialBody
+   > Gets a Celestial Body of the specified name
+
+Fields:
+* time -> float
+   > Gets the current universal time
+* super_computer -> SuperComputer
+   > Gets the Super Computer
+
+### SuperComputer
+This type allows you to store global values, which are accessible from anywhere with a connection.
+
+Functions:
+* has_value(string) -> bool
+   > Whether or not a value of this name has been stashed onto the kerbnet
+* get_value(string) -> term
+   > Gets a value of the specified name from the kerbnet
+* can_stash(term) -> bool
+   > Returns a bool indicating whether or not the specified term is capable of being stored on the kerbnet
+* stash_value(string, term)
+   > Stashes the specified term under the specified name. If an entry of that name already exists it will have its value replaced by this.
+
+## Global Terms
+
+### KERBNET
+This term gives you access to the kerbnet.
+
+## Global Functions
+
+### has_access() -> bool
+Returns a bool indicating whether or not the vessel currently has access to the kerbnet
