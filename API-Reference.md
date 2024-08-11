@@ -411,3 +411,207 @@ Fields:
    > The Sphere Of Influence of the body
 * orbit -> Orbit
    > The body's Orbit
+
+# vessel
+This library gives you access to various vessel functions and information.
+
+## Types
+
+### action
+This Enum represents the different Action Groups the Vessel has
+
+Values:
+* gear
+* light
+* rcs
+* sas
+* brakes
+* abort
+* 1
+* 2
+* 3
+* 4
+* 5
+* 6
+* 7
+* 8
+* 9
+* 10
+   > 1-10 are Custom Action Groups
+
+### vessel
+This type represents the vessel the computer belongs to
+
+Functions:
+* toggle_action(action)
+   > Toggles an Action Group
+* set_action(action, bool)
+   > Sets an Action Group, true means active, false means inactive
+* action_state(action) -> bool
+   > Gets whether an action group is active. True means it is active, false means its inactive
+* get_tgt_velocity() -> vec3d
+   > Gets the orbital velocity relative to the target
+* get_parts() -> Enumerable<Part>
+   > Gets an Enumerable which will iterate over all of the vessels parts
+* get_part(string) -> Part
+   > Gets a part of the specified name
+* get_orbit() -> Orbit
+   > Gets the vessels orbit, requires a connection to the Kerbnet.
+* get_body() -> CelestialBody
+   > Gets the Body the vessel is currently orbiting
+
+Fields:
+* orbit_velocity -> vec3d
+   > The orbital velocity of the vessel
+* surf_velocity -> vec3d
+   > The surface velocity of the vessel
+* acceleration -> vec3d
+   > The acceleration of the vessel in each direction
+* vertical_speed -> double
+   > The vertical speed of the vessel
+* horizontal_speed -> double
+   > The horizontal speed of the vessel
+* total_mass -> double
+   > The mass of the whole vessel
+* stage_manager -> staging
+   > This field provides access to the vessels staging
+* sas -> autopilot
+   > This provides access to the vessels SAS
+* throttle -> float
+   > The vessels throttle. This field can be set
+* yaw -> float
+   > The vessels yaw, this goes from -1.0 to 1.0. This field can be set
+* pitch -> float
+   > The vessels pitch, this goes from -1.0 to 1.0. This field can be set
+* roll -> float
+   > The vessels roll, this goes from -1.0 to 1.0. This field can be set
+* rcs_x -> float
+   > The x axis of movement for RCS, this goes from -1.0 to 1.0. This field can be set
+* rcs_y -> float
+   > The y axis of movement for RCS, this goes from -1.0 to 1.0. This field can be set
+* rcs_z -> float
+   > The z axis of movement for RCS, this goes from -1.0 to 1.0. This field can be set
+* position -> vec3
+   > The vessels position in the world.
+* target -> target
+   > The vessels current Target
+* altitude -> double
+   > The vessels altitude
+* ground_dist -> float
+   > The distance to the ground
+* atmo_density -> double
+   > the density of the atmosphere around the vessel
+
+### Part
+This represents an individual part on the vessel
+
+Functions:
+* get_value(string) -> term
+   > Gets a value from the parts right click menu
+* set_value(string, term)
+   > Sets a value on the parts right click menu
+* has_value(string) -> bool
+   > checks whether or not the part has a value on the right click menu
+* highlight(bool)
+   > Whether or not to highlight the part. True means the part will be highlighted, false means it wont.
+* activate_action(string, bool)
+   > Triggers an action on the part. True means it will activate, false means it will deactivate
+* toggle_action(string)
+   > Toggles an action on the part.
+* has_action(string) -> bool
+   > Whether or not the part has an action
+
+Fields:
+* name -> string
+   > The assigned name of the part
+* part_name -> string
+   > The name of the part in the vab
+* mass -> float
+   > Gets the mass of the part
+* description -> string
+   > Gets the description of the part in the VAB, if you would ever need it for whatever reason.
+* manufacturer -> string
+   > Gets the manufacturer of the part, in case you'd want to programmatically make sure you aren't using off-brand parts
+
+### staging
+This type manages the staging on a vessel
+
+Functions: 
+* get_burntime() -> double
+   > Gets the burn time for the current stage
+* get_deltav -> float
+   > Gets the amount of delta v for the current stage
+* get_current_mass -> double
+   > Gets the mass of the current stage
+* get_dry_mass() -> double
+   > Gets the mass of the stage when its out of fuel
+* get_stage(int) -> stage
+   > Gets the specified stage
+* next_stage() -> stage
+   > Activates the next stage
+
+### stage
+This represents a singular stage on the vessel
+
+Functions: 
+* enumerate_parts() -> Enumerable<Part>
+   > Enumerates over all of the parts in the stage
+
+Fields:
+* start_mass -> double
+   > The mass of the stage when it first starts
+* end_mass -> double
+   > The mass of the stage when all of the fuel has been burnt
+* deltav -> float
+   > The delta v of the stage
+* burn_time -> double
+   > The amount of burn time the stage has
+* isp -> double
+   > The stages ISP
+* thrust -> float
+   > The amount of thrust the stage has
+
+### autopilot
+This type represents the vessels SAS
+
+Functions:
+* enable_sas()
+   > Enables sas
+* disable_sas()
+   > Disables sas
+* can_sas(sas_mode) -> bool
+   > Whether or not the vessel is capable of doing the specified sas mode
+* set_sas(sas_mode)
+   > Sets the vessels SAS to the specified SAS mode
+
+### sas_mode
+This enum represents the different types of SAS
+
+Values:
+* stability
+* prograde
+* retrograde
+* normal
+* antinormal
+* radialin
+* radialout
+* target
+* antitarget
+* maneuver
+
+### target
+This type represents an object the vessel is currently targeting
+
+Fields:
+* name -> string
+   > The name of the object
+* orbit_velocity -> vec3
+   > The orbital velocity of the object
+* surface_velocity -> vec3
+   > The surface velocity of the object
+* forward -> vec3
+   > The forward direction of the object
+* position -> vec3
+   > The position of the object
+* orbit -> Orbit
+   > The objects orbit
