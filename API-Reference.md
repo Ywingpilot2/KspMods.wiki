@@ -276,3 +276,138 @@ foreach (string str in strings)
 	// This will loop 3 times, once for each item in the list, and execute this action
 	log(str)
 }
+```
+
+# system.numerics
+This library is centered around providing functions for math and other utilities involving numbers
+
+## Global Functions
+
+### random() -> int
+Returns a random integer greater then or equal to zero
+
+### random_max(int) -> int
+Returns a random integer greater then or equal to zero and less then the specified input
+
+### random_interval(int, int) -> int
+Returns a random integer between the first and second input
+
+### abs(int) -> int
+The absolute of the specified input, or it as a positive number.
+
+# computing
+This library provides functions and types relating to the Computer part
+
+## Types
+
+### vec2
+Represents a 2 dimensional coordinate, with a float for X and Y
+
+Constructors:
+* vec2()
+   > Constructs an empty vec2, with 0 for the x and y
+* vec2(float,float)
+   > Constructs a vec2 with the first value as x and the second value as y
+
+Fields:
+* x -> float
+   > The X coordinate of this vector
+* y -> float
+   > The Y coordinate of this vector
+
+### vec3
+Represents a 3 dimensional coordinate, with a float for X, Y and Z
+
+Constructors:
+* vec3()
+   > Constructs an empty vec3, with 0 for its coordinates
+* vec3(float, float, float)
+   > Constructs a vec3 with the first value as x, second as y, third as z
+
+Fields:
+* x -> float
+   > The X coordinate of this vector
+* y -> float
+   > The Y coordinate of this vector
+* z -> float
+   > The Z coordinate of this vector
+
+### vec3d
+Represents a 3 dimensional coordinate, with a double for X, Y and Z
+
+Constructors:
+* vec3d()
+   > Constructs an empty vec3d, with 0 for its coordinates
+* vec3d(double, double, double)
+   > Constructs a vec3d with the first value as x, second as y, third as z
+
+Fields:
+* x -> double
+   > The X coordinate of this vector
+* y -> double
+   > The Y coordinate of this vector
+* z -> double
+   > The Z coordinate of this vector
+
+### Orbit
+Represents an objects orbital trajectory
+
+Functions:
+* speed_when(double)
+   > The speed the object will be traveling at the specified point in time
+* velocity_when(double)
+   > The velocity of the object at the specified point in time
+
+Fields:
+* altitude -> double
+   > The orbiting objects current altitude
+* speed -> double
+   > The orbiting objects current speed
+* percent -> double
+   > The percentage of the orbit this object has completed
+* prev_patch -> Orbit
+   > The previous patched conic, or Orbit. Null if none.
+* next_patch -> Orbit
+   > The next patched conic, or Orbit. Null if none.
+* orbiting_body -> CelestialBody
+   > The body this object orbits around
+* closest_body -> CelestialBody
+   > The closest encounter of a body. Null if this encounters no bodies.
+* apoapsis -> double
+   > The apoapsis of the Orbit
+* periapsis -> double
+   > The periapsis of the Orbit
+* velocity -> vec3d
+   > The current velocity of the object
+* pe_arg -> double
+   > The argument of the periapsis
+* eccentricity -> double
+   > The eccentricity of the Orbit
+* time_since_pe -> double
+   > The amount of time that has passed since the periapsis
+* time_to_pe -> double
+   > The amount of time until we pass over the periapsis next
+* time_to_ap -> double
+   > The amount of time until we pass over the apoapsis
+* inclination -> double
+   > The inclination of the orbit.
+
+
+### CelestialBody
+This represents a Body in space, it could be a mun, a planet, or even the sun itself. Any large body in space is a Celestial Body.
+
+Fields:
+* name -> string
+   > The name of the Body
+* has_atmo -> bool
+   > True if this body has an atmosphere
+* has_ocean -> bool
+   > True if this body has an ocean, false otherwise
+* atm_density_asl -> float
+   > The atmospheric density at sea level
+* atm_pressure_asl -> float
+   > The atmospheric pressure at sea level
+* soi -> double
+   > The Sphere Of Influence of the body
+* orbit -> Orbit
+   > The body's Orbit
