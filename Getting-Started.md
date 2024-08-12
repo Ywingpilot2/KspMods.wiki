@@ -27,7 +27,7 @@ Don't let the complexity of it deceive you however, it is quite simple to do. Al
 If something does go wrong, you can check the computers log. The log can be opened by right clicking the computer and clicking the open log button
 
 ## Executing the script
-Running the script is even simpler then that, you just click the button next to "Execution:" so that its enabled in the parts right click menu. Your log should now be flooding with hello worlds(might want to turn the computer off after a short bit)
+Running the script is even simpler than that, you just click the button next to "Execution:" so that its enabled in the parts right click menu. Your log should now be flooding with hello worlds(might want to turn the computer off after a short bit)
 
 ## Adding more to your script
 
