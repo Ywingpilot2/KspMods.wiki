@@ -243,5 +243,5 @@ else
 ```
 Now whenever the first `if` and second `elif` statements have false conditions the last `else` branch will execute, displaying the message. 
 
-### Finale
+## Finale
 And with that you should now have an understanding of If statements and branches, giving you an idea of one of the most fundamental concepts in programming. With these ideas alone you can create capable and complex systems.
