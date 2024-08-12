@@ -157,7 +157,7 @@ if (VESSEL.ground_dist <= 150.0)
 ```
 This will, whenever we are within 150 meters, execute the instructions within the brackets. 
 This works because all `term`s in Steel have a series of supported equality operators. `number`s in steel, such as these floats, support operators such as greater or less then. 
-When we request a comparison operation we are effectively asking the term to the left of the operator, or `VESSEL.ground_dist` in this case, to compare itself to the right term. It then returns with a bool indicating whether or not they match in the requested way, in this case if they are less then or equal to 150.
+When we request a comparison operation we are effectively asking the term to the left of the operator, or `VESSEL.ground_dist` in this case, to compare itself to the right term. It than returns with a bool indicating whether or not they match in the requested way, in this case if they are less than or equal to 150.
 
 With that out of the way, lets set the vessel throttle to full. The throttle on a vessel goes on a 0 to 1 scale, so we can just set it to 1 for full.
 We have done most everything in this area already, with the only exception being setting a field. Setting a field is pretty much the same as setting a term, except instead of setting the entire value of the term, you are setting a specific part of the term. 
@@ -174,7 +174,7 @@ With that, now the script will apply full throttle to the vessel when within 150
 ## Using Bool Operators
 Lets add a condition to our if statement, so that we only ever burn if we are within 150 meters of the ground AND have a vertical speed of 40 m/s.
 
-to do this, we add an And operator, so `&&`, then place our second condition after it. Our second condition will be like before, using an equality operator to make sure we are moving faster then 40 m/s
+to do this, we add an And operator, so `&&`, then place our second condition after it. Our second condition will be like before, using an equality operator to make sure we are moving faster than 40 m/s
 Like so:
 ```
 if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40)
