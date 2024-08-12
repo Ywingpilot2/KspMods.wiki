@@ -189,7 +189,7 @@ First we will see if the ground distance is within 150 meters, if it isn't the c
 If its true, we will move onto the condition to the right side of the `&&` and then we will only execute if that condition is true as well. 
 This can be applied to an unlimited number of And statements(within reason), as Steel will keep moving to the right until all conditions are satisfied.
 
-However, this script has a flaw, it only includes vertical speed. If we are moving at a horizontal speed of 40 meters a second, it will do nothing. We can remedy this using our other bool operator, Or(`||`).
+However, this script has a flaw. It only includes vertical speed. If we are moving at a horizontal speed of 40 meters a second, it will do nothing. We can remedy this using our other bool operator, Or(`||`).
 Using an Or operator, we can make it execute if we are moving 40 meters a second vertically OR moving 40 meters a second horizontally, like so:
 ```
 if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
@@ -200,3 +200,48 @@ if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizon
 ```
 
 This works mostly the same as before, with the only different being either vertical speed or horizontal speed being over 40 satisfying the first And condition.
+
+## If Branches
+Lets add a little more to our script, now we want to burn at half throttle if we are within 500 meters but not within 150. How do we do this? We can add a new `elif` statement below the body of the `if` statement to create an If Branch.
+
+If Branches are structured like a tree. You have the first `if` statement which acts as the root, this will always be checked first. Then you have `elif` statements after it acting as branches of the tree, if the `if` statement's condition is false it will move onto the next `elif` statement and check its condition. If its false, it will move onto the next one, and so on until it either finds a condition that is true or it reaches the end of the tree. 
+
+Now, lets add our `elif`. The syntax for it is the same, except it uses `elif` instead of `if`. Because of this, it can just be the same as before except it compares against 500 instead of 150.
+Like so:
+```
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+{
+	display("burn has started!")
+	VESSEL.throttle = 1
+}
+elif (VESSEL.ground_dist <= 500.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+{
+	display("light burn has started!")
+	VESSEL.throttle = 0.5
+}
+```
+This works for what we are trying to do because if the first `if` is true, then the `elif` won't ever execute. But if its false, it will then move onto the `elif`, and if the `elif`'s condition is true it will execute its code.
+
+For utility, lets also make it to where if none of these conditions are true we display a message stating that it hasn't begun to burn yet. That way we know its executing.
+This can be done with an `else` statement at the end of an If Branch. `else` statements execute if all other conditions in an If Branch are false, as a result of this they act as the end to an If Branch and should always be placed there. 
+You can use them like so:
+```
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+{
+	display("burn has started!")
+	VESSEL.throttle = 1
+}
+elif (VESSEL.ground_dist <= 500.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+{
+	display("light burn has started!")
+	VESSEL.throttle = 0.5
+}
+else
+{
+	display("not burning yet")
+}
+```
+Now whenever the first `if` and second `elif` statements have false conditions the last `else` branch will execute, displaying the message. 
+
+### Finale
+And with that you should now have an understanding of If statements and branches, giving you an idea of one of the most fundamental concepts in programming. With these ideas alone you can create capable and complex systems.
