@@ -92,6 +92,6 @@ log(concat("the time is: {0}", time))
 
 It is generally advised to do this, as it can save on tokens and on execution time.
 
-### Finale
+## Finale
 And with that, you have now learned the basics of programming, awesome!
 There is still much to learn however, from conditional statements, loops, all the way to creating your own Functions, Steel offers many features which would be found in a real programming language. 
