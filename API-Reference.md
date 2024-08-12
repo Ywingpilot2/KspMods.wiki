@@ -412,6 +412,17 @@ Fields:
 * orbit -> Orbit
    > The body's Orbit
 
+## Global Functions
+
+### lerp(float, float, float) -> float
+   > Linearly interpolates the first value between the last 2 values
+### log(string)
+   > Appends a string to the end of the computer's log
+### display(string)
+   > Displays text at the upper left side of the screen
+### get_start() -> float
+   > Gets the point in time at which the computer started execution
+
 # vessel
 This library gives you access to various vessel functions and information.
 
