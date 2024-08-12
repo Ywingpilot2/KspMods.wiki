@@ -94,4 +94,109 @@ It is generally advised to do this, as it can save on tokens and on execution ti
 
 ## Finale
 And with that, you have now learned the basics of programming, awesome!
-There is still much to learn however, from conditional statements, loops, all the way to creating your own Functions, Steel offers many features which would be found in a real programming language. 
+There is still much to learn however. From conditional statements, loops, all the way to creating your own Functions. Steel offers many more features which would be found in a real programming language.
+
+# Conditional Statements
+Conditional statements can be used to only execute code in specific situations. For example, only triggering the abort action group if the altitude is below a threshold.
+
+## if Statement
+The if statement takes a bool, a type which indicates either a true or false value, and if the specified bool is true executes code within brackets.
+
+An example of an if statement:
+```
+if (true)
+{
+	log("always logs since condition is always true")
+}
+```
+
+For if statements with only 1 line of instructions like here, we can simply remove the brackets as well like so:
+```
+if (true)
+	log("always logs since condition is always true")
+```
+
+Here this code will always execute, since the inputted condition is always true. However, there are many ways to get bools in more practical scenarios.
+
+## Operators
+Operators indicate interaction between multiple terms, some operators are used for math operations(for example `+` with 2 numbers) but the ones we are looking for are bool operators.
+
+The primary operators you will be using are equality operators. These indicate whether or not terms are the same, or their relationship to each other. 
+
+For example, using the `==` operator, you can check whether 2 terms are equal(true if they are, false if they aren't), Or using `!=` you can check if they are not equal. 
+For numbers, you can also use `<` to indicate lesser(true if the left term is lesser than the right), `>` to indicate the opposite. `<=` and `>=` also represent less than and greater than equal to respectively.
+
+Bool operators will also be commonly used. Bool operators allow you to setup conditions, so for example 2 bools needing to be true at once to satisfy a condition.
+`&&` represents an `and` operator, which means the term to the left and the term to the right both have to be true in order for it to be true. 
+`||` represents an `or` operator, which means either the left or right term have to be true in order for it to be true.
+
+Here is an example of using bool operators:
+```
+if (true && false)
+	log("This will never log, since both the first and second condition must be satisfied")
+
+if (true || false)
+	log("This will always log though, since only one of these conditions needs to be satisfied")
+```
+
+## Using Equality Operators
+Lets use our new knowledge of `if` statements and operators together to write a small script, this script will set the throttle on the vessel to full once the ground is within a certain distance.
+
+First we will want our imports, we need to access the vessel so the `vessel` library will do. Computing is also an important library since it gives us access to the computers logs and functions to display info to the screen, so we should import it too, like so:
+```
+import computing
+import vessel
+```
+
+The vessel is stored in a global term, similar to the kerbnet, called `VESSEL`. We want to make a check to see if the vessel is within some threshold, lets say 150 meters, of the ground. In order to do this we will use our previously mentioned less then or equal to operator.
+Like so:
+```
+if (VESSEL.ground_dist <= 150.0)
+{
+}
+```
+This will, whenever we are within 150 meters, execute the instructions within the brackets. 
+This works because all `term`s in Steel have a series of supported equality operators. `number`s in steel, such as these floats, support operators such as greater or less then. 
+When we request a comparison operation we are effectively asking the term to the left of the operator, or `VESSEL.ground_dist` in this case, to compare itself to the right term. It then returns with a bool indicating whether or not they match in the requested way, in this case if they are less then or equal to 150.
+
+With that out of the way, lets set the vessel throttle to full. The throttle on a vessel goes on a 0 to 1 scale, so we can just set it to 1 for full.
+We have done most everything in this area already, with the only exception being setting a field. Setting a field is pretty much the same as setting a term, except instead of setting the entire value of the term, you are setting a specific part of the term. 
+```
+if (VESSEL.ground_dist <= 150.0)
+{
+	display("burn has started!")
+	VESSEL.throttle = 1
+}
+```
+
+With that, now the script will apply full throttle to the vessel when within 150.0 meters. However, this will always burn at 150 meters, regardless of where our vessel is actually moving. So lets add in a check to prevent it from throttling above a certain speed.
+
+## Using Bool Operators
+Lets add a condition to our if statement, so that we only ever burn if we are within 150 meters of the ground AND have a vertical speed of 40 m/s.
+
+to do this, we add an And operator, so `&&`, then place our second condition after it. Our second condition will be like before, using an equality operator to make sure we are moving faster then 40 m/s
+Like so:
+```
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40)
+{
+	display("burn has started!")
+	VESSEL.throttle = 1
+}
+```
+
+Now, what exactly is happening here? Well, each condition will be searched through one by one. 
+First we will see if the ground distance is within 150 meters, if it isn't the condition is false and the contents within the `if` statement won't execute. 
+If its true, we will move onto the condition to the right side of the `&&` and then we will only execute if that condition is true as well. 
+This can be applied to an unlimited number of And statements(within reason), as Steel will keep moving to the right until all conditions are satisfied.
+
+However, this script has a flaw, it only includes vertical speed. If we are moving at a horizontal speed of 40 meters a second, it will do nothing. We can remedy this using our other bool operator, Or(`||`).
+Using an Or operator, we can make it execute if we are moving 40 meters a second vertically OR moving 40 meters a second horizontally, like so:
+```
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+{
+	display("burn has started!")
+	VESSEL.throttle = 1
+}
+```
+
+This works mostly the same as before, with the only different being either vertical speed or horizontal speed being over 40 satisfying the first And condition.
