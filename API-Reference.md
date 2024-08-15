@@ -502,6 +502,10 @@ Fields:
    > The y axis of movement for RCS, this goes from -1.0 to 1.0. This field can be set
 * rcs_z -> float
    > The z axis of movement for RCS, this goes from -1.0 to 1.0. This field can be set
+* wheels_steer -> float
+   > The direction the wheels are currently steering, -1.0 is left 1.0 is right.
+* wheels_gas -> float
+   > The direction the wheel engines should be moving. 0.0 means the wheels won't move, 1.0 means forward, -1.0 means backwards.
 * position -> vec3
    > The vessels position in the world.
 * target -> target
