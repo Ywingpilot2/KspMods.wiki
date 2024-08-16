@@ -423,8 +423,8 @@ Fields:
    > Appends a string to the end of the computer's log
 ### display(string)
    > Displays text at the upper left side of the screen
-### get_start() -> float
-   > Gets the point in time at which the computer started execution
+### stop()
+   > Stops execution of the next CPU Cycle. Note: This will not outright exit out of execution, it will instead turn the computer off when the script is finished.
 
 # vessel
 This library gives you access to various vessel functions and information.
@@ -538,6 +538,8 @@ Functions:
    > Toggles an action on the part.
 * has_action(string) -> bool
    > Whether or not the part has an action
+* has_module(string) ->
+   > Whether or not this part has the specified module
 
 Fields:
 * name -> string
