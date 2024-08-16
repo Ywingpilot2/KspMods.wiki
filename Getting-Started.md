@@ -174,10 +174,10 @@ With that, now the script will apply full throttle to the vessel when within 150
 ## Using Bool Operators
 Lets add a condition to our if statement, so that we only ever burn if we are within 150 meters of the ground AND have a vertical speed of 40 m/s.
 
-to do this, we add an And operator, so `&&`, then place our second condition after it. Our second condition will be like before, using an equality operator to make sure we are moving faster than 40 m/s
+to do this, we add an And operator, so `&&`, then place our second condition after it. Our second condition will be like before, using an equality operator to make sure we are moving faster than 40 m/s. Keep in mind, vertical_speed's value will be negative if we are going down, and we will likely want to check if we are going down past 40 meters a second, not up. So we will use a less then operator against -40.
 Like so:
 ```
-if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40)
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed <= -40)
 {
 	display("burn has started!")
 	VESSEL.throttle = 1
@@ -192,7 +192,7 @@ This can be applied to an unlimited number of And statements(within reason), as 
 However, this script has a flaw. It only includes vertical speed. If we are moving at a horizontal speed of 40 meters a second, it will do nothing. We can remedy this using our other bool operator, Or(`||`).
 Using an Or operator, we can make it execute if we are moving 40 meters a second vertically OR moving 40 meters a second horizontally, like so:
 ```
-if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed <= -40 || VESSEL.horizontal_speed <= -40)
 {
 	display("burn has started!")
 	VESSEL.throttle = 1
@@ -209,12 +209,12 @@ If Branches are structured like a tree. You have the first `if` statement which 
 Now, lets add our `elif`. The syntax for it is the same, except it uses `elif` instead of `if`. Because of this, it can just be the same as before except it compares against 500 instead of 150.
 Like so:
 ```
-if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed <= -40 || VESSEL.horizontal_speed <= -40)
 {
 	display("burn has started!")
 	VESSEL.throttle = 1
 }
-elif (VESSEL.ground_dist <= 500.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+elif (VESSEL.ground_dist <= 500.0 && VESSEL.vertical_speed <= -40 || VESSEL.horizontal_speed <= -40)
 {
 	display("light burn has started!")
 	VESSEL.throttle = 0.5
@@ -226,12 +226,12 @@ For utility, lets also make it to where if none of these conditions are true we 
 This can be done with an `else` statement at the end of an If Branch. `else` statements execute if all other conditions in an If Branch are false, as a result of this they act as the end to an If Branch and should always be placed there. 
 You can use them like so:
 ```
-if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+if (VESSEL.ground_dist <= 150.0 && VESSEL.vertical_speed <= -40 || VESSEL.horizontal_speed <= -40)
 {
 	display("burn has started!")
 	VESSEL.throttle = 1
 }
-elif (VESSEL.ground_dist <= 500.0 && VESSEL.vertical_speed >= 40 || VESSEL.horizontal_speed >= 40)
+elif (VESSEL.ground_dist <= 500.0 && VESSEL.vertical_speed <= -40 || VESSEL.horizontal_speed <= -40)
 {
 	display("light burn has started!")
 	VESSEL.throttle = 0.5
