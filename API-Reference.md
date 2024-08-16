@@ -292,6 +292,9 @@ Returns a random integer greater then or equal to zero and less then the specifi
 ### random_interval(int, int) -> int
 Returns a random integer between the first and second input
 
+### random_double() -> double
+Returns a random double with a value between 0 and 1
+
 ### abs(int) -> int
 The absolute of the specified input, or it as a positive number.
 
