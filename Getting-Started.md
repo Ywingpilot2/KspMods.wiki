@@ -139,6 +139,15 @@ if (true || false)
 	log("This will always log though, since only one of these conditions needs to be satisfied")
 ```
 
+You can also get the opposite of a bool's current state using `!`, so if a bool is true `!` will make it false, and if its false it will be made true.
+
+Here is an example of that:
+```
+bool yes = true
+if (!yes)
+	log("This will never log, since the ! is making the condition false")
+```
+
 ## Using Equality Operators
 Lets use our new knowledge of `if` statements and operators together to write a small script, this script will set the throttle on the vessel to full once the ground is within a certain distance.
 
@@ -245,3 +254,63 @@ Now whenever the first `if` and second `elif` statements have false conditions t
 
 ## Finale
 And with that you should now have an understanding of If statements and branches, giving you an idea of one of the most fundamental concepts in programming. With these ideas alone you can create capable and complex systems.
+
+# Loops
+Loops in steel allow you to continuously repeat a series of actions for as long as a condition is met. An example of a loop would be enumerating over all of the parts on a vessel, this will repeat a series of code for each item in the collection until there are no more items left.
+
+So lets do exactly that, lets for each part on the vessel first check if the part is a solar panel, if it is extend it. If it isn't, move onto the next part.
+
+## Enumerable
+An `Enumerable` is a type which represents a collection of terms which can be iterated over. An example of an Enumerable would be a `List<T>`, which stores a list which you can add terms to and remove from. You can iterate over the items in an `Enumerable` using a `foreach` statement.
+
+## foreach Statement
+The `foreach` allows you to iterate over an Enumerable, or collection of terms. In order to use a `foreach` statement you first need to in parentheses state the type you want to get from the `Enumerable`, the name of the term the current item will be stored in, and than the name of the `Enumerable` to iterate over.
+Like so:
+```
+foreach (Part part in VESSEL.get_parts())
+{
+	log(part.name)
+}
+```
+
+This works by going through one by one every part on the vessel, each part being assigned to the `part` term declared in the `foreach` statement, and then logging that parts name. Than once it has been logged, moving onto the next part and doing it over again. It will keep doing this until this has been done for all parts on the vessel.
+
+## Using foreach
+Now, lets use the `foreach` for our use case. First we will want to import `computing` & `vessel` in order to get access to vessel functions. 
+Like so:
+```
+import computing
+import vessel
+```
+
+Now lets enumerate over our vessel's parts like we did before, like so:
+```
+foreach (Part part in VESSEL.get_parts())
+{
+
+}
+```
+Now, we only want to get parts which have a solar panel module. But how do we do that? The answer is loop keywords. Loop keywords allow you to modify the execution of the current loop. 
+In our case we would want `continue` since it will skip the current loop and move to the next one. Meaning it will move to the next part on the vessel.
+`break` is another looped keyword, which stops the loop all together.
+
+To use our `continue` keyword, we will need to check to see if the current part does not have a "Deployable Solar Panel" module, which is used by solar panels which can be extended. Then if it doesn't, we `continue`.
+Like so:
+```
+foreach (Part part in VESSEL.get_parts())
+{
+	if (!has_module("Deployable Solar Panel"))
+		continue
+}
+```
+
+Now we are skipping over any part which isn't a solar panel, all thats left to do is extend the solar panel. Which we can do using the Solar Panels actions, specifically the "Extend Solar Panel" action.
+This is fairly simple to do, we just call the `activate_action` Function on the part with the name of the action and pass the name of the action to it, like so:
+```
+foreach (Part part in VESSEL.get_parts())
+{
+	if (!part.has_module("Deployable Solar Panel"))
+		continue
+	part.activate_action("Extend Solar Panel")
+}
+```
